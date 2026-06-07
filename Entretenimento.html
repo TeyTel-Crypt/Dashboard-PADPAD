@@ -1,0 +1,2194 @@
+<!DOCTYPE html>
+<!--
+  ============================================================
+  CENTRAL PESSOAL DE MÍDIA E LEITURA
+  Compatível com: Safari iOS 9.3.5 / iPad
+  Tecnologias: HTML5 + CSS3 (sem Grid) + JavaScript ES5
+  Autor: gerado para uso pessoal em tablet
+  ============================================================
+
+  ESTRUTURA GERAL:
+  1. <head>   — meta tags, viewport, estilos inline
+  2. <body>   — sidebar + main content
+  3. <style>  — toda a estilização (ES5-safe, sem CSS vars)
+  4. <script> — toda a lógica (ES5 puro, sem let/const/arrow)
+
+  COMPATIBILIDADE:
+  - Nenhuma biblioteca externa
+  - Nenhuma CDN
+  - Nenhum ES6
+  - Flexbox com prefixos -webkit- onde necessário
+  - localStorage com try/catch para modo privado
+  - Ícones via Unicode/Emoji (sem fontes externas)
+-->
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <!--
+    viewport: width=device-width garante que o iPad use pixels lógicos.
+    user-scalable=no previne zoom acidental em toque duplo,
+    mas mantemos maximum-scale=1 por acessibilidade.
+  -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>MediaHub — Central Pessoal</title>
+
+<style>
+/*
+  ============================================================
+  RESET GLOBAL
+  Normaliza estilos padrão do WebKit/Safari iOS
+  ============================================================
+*/
+* {
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  /* Remove tap highlight azul no iOS */
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  height: 100%;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 16px;
+  line-height: 1.5;
+  overflow: hidden; /* O scroll é feito dentro das colunas */
+}
+
+/* Botões e inputs sem aparência nativa iOS */
+button, input {
+  -webkit-appearance: none;
+  border-radius: 0;
+  border: none;
+  background: none;
+  font-family: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  text-decoration: none;
+}
+
+/*
+  ============================================================
+  MODO CLARO (padrão)
+  Paleta: fundo creme-quente, texto castanho-escuro,
+  acento âmbar/ocre — visual de biblioteca clássica modernizada
+  ============================================================
+*/
+body.light {
+  background-color: #F5F0E8;
+  color: #2C1810;
+}
+
+body.light .sidebar {
+  background-color: #2C1810;
+  border-right: 3px solid #C8965A;
+}
+
+body.light .sidebar-logo {
+  color: #C8965A;
+  border-bottom: 1px solid #4A2C1A;
+}
+
+body.light .sidebar-logo span {
+  color: #F5F0E8;
+}
+
+body.light .nav-item {
+  color: #C8A882;
+}
+
+body.light .nav-item:hover,
+body.light .nav-item.active {
+  background-color: #4A2C1A;
+  color: #C8965A;
+}
+
+body.light .nav-item.active {
+  border-left: 3px solid #C8965A;
+}
+
+body.light .main-area {
+  background-color: #F5F0E8;
+}
+
+body.light .topbar {
+  background-color: #EDE5D8;
+  border-bottom: 2px solid #C8965A;
+}
+
+body.light .topbar-title {
+  color: #2C1810;
+}
+
+body.light .search-input {
+  background-color: #F5F0E8;
+  border: 2px solid #C8965A;
+  color: #2C1810;
+}
+
+body.light .search-input:focus {
+  border-color: #8B4513;
+  outline: none;
+}
+
+body.light .search-input::-webkit-input-placeholder {
+  color: #A08060;
+}
+
+body.light .btn-toggle-dark {
+  background-color: #2C1810;
+  color: #C8965A;
+  border: 2px solid #C8965A;
+}
+
+body.light .card {
+  background-color: #FFFFFF;
+  border: 1px solid #D4C4A8;
+  -webkit-box-shadow: 2px 2px 8px rgba(44,24,16,0.08);
+  box-shadow: 2px 2px 8px rgba(44,24,16,0.08);
+}
+
+body.light .card:hover {
+  border-color: #C8965A;
+  -webkit-box-shadow: 3px 3px 14px rgba(44,24,16,0.18);
+  box-shadow: 3px 3px 14px rgba(44,24,16,0.18);
+}
+
+body.light .card-category-badge {
+  color: #FFFFFF;
+}
+
+body.light .card-title {
+  color: #2C1810;
+}
+
+body.light .card-type {
+  color: #8B6040;
+}
+
+body.light .card-desc {
+  color: #4A3020;
+}
+
+body.light .card-meta-label {
+  color: #8B6040;
+}
+
+body.light .card-meta-value {
+  color: #2C1810;
+}
+
+body.light .card-tags span {
+  background-color: #EDE5D8;
+  color: #6B4020;
+  border: 1px solid #C8965A;
+}
+
+body.light .btn-link {
+  background-color: #2C1810;
+  color: #C8965A;
+}
+
+body.light .btn-link:hover {
+  background-color: #8B4513;
+}
+
+body.light .btn-fav {
+  border: 2px solid #C8965A;
+  color: #C8965A;
+}
+
+body.light .btn-fav.fav-active {
+  background-color: #C8965A;
+  color: #FFFFFF;
+}
+
+body.light .section-title {
+  color: #2C1810;
+  border-bottom: 2px solid #C8965A;
+}
+
+body.light .empty-state {
+  color: #8B6040;
+}
+
+body.light .filter-btn {
+  background-color: #EDE5D8;
+  color: #4A3020;
+  border: 1px solid #C8965A;
+}
+
+body.light .filter-btn.active,
+body.light .filter-btn:hover {
+  background-color: #2C1810;
+  color: #C8965A;
+}
+
+body.light .results-count {
+  color: #8B6040;
+}
+
+body.light .sidebar-footer {
+  border-top: 1px solid #4A2C1A;
+  color: #A08060;
+}
+
+/*
+  ============================================================
+  MODO ESCURO
+  Paleta: fundo quase-preto azulado, acento dourado-âmbar
+  ============================================================
+*/
+body.dark {
+  background-color: #0F1117;
+  color: #E8DCC8;
+}
+
+body.dark .sidebar {
+  background-color: #080B0F;
+  border-right: 3px solid #C8965A;
+}
+
+body.dark .sidebar-logo {
+  color: #C8965A;
+  border-bottom: 1px solid #1E2530;
+}
+
+body.dark .sidebar-logo span {
+  color: #E8DCC8;
+}
+
+body.dark .nav-item {
+  color: #7A8A9A;
+}
+
+body.dark .nav-item:hover,
+body.dark .nav-item.active {
+  background-color: #1A1F28;
+  color: #C8965A;
+}
+
+body.dark .nav-item.active {
+  border-left: 3px solid #C8965A;
+}
+
+body.dark .main-area {
+  background-color: #0F1117;
+}
+
+body.dark .topbar {
+  background-color: #080B0F;
+  border-bottom: 2px solid #C8965A;
+}
+
+body.dark .topbar-title {
+  color: #E8DCC8;
+}
+
+body.dark .search-input {
+  background-color: #1A1F28;
+  border: 2px solid #3A4050;
+  color: #E8DCC8;
+}
+
+body.dark .search-input:focus {
+  border-color: #C8965A;
+  outline: none;
+}
+
+body.dark .search-input::-webkit-input-placeholder {
+  color: #5A6070;
+}
+
+body.dark .btn-toggle-dark {
+  background-color: #C8965A;
+  color: #0F1117;
+  border: 2px solid #C8965A;
+}
+
+body.dark .card {
+  background-color: #1A1F28;
+  border: 1px solid #2A3040;
+  -webkit-box-shadow: 2px 2px 10px rgba(0,0,0,0.4);
+  box-shadow: 2px 2px 10px rgba(0,0,0,0.4);
+}
+
+body.dark .card:hover {
+  border-color: #C8965A;
+  -webkit-box-shadow: 3px 3px 18px rgba(200,150,90,0.15);
+  box-shadow: 3px 3px 18px rgba(200,150,90,0.15);
+}
+
+body.dark .card-category-badge {
+  color: #FFFFFF;
+}
+
+body.dark .card-title {
+  color: #E8DCC8;
+}
+
+body.dark .card-type {
+  color: #C8965A;
+}
+
+body.dark .card-desc {
+  color: #9AA0A8;
+}
+
+body.dark .card-meta-label {
+  color: #6A7080;
+}
+
+body.dark .card-meta-value {
+  color: #B0B8C0;
+}
+
+body.dark .card-tags span {
+  background-color: #252B35;
+  color: #C8965A;
+  border: 1px solid #3A4050;
+}
+
+body.dark .btn-link {
+  background-color: #C8965A;
+  color: #0F1117;
+}
+
+body.dark .btn-link:hover {
+  background-color: #E0A860;
+}
+
+body.dark .btn-fav {
+  border: 2px solid #C8965A;
+  color: #C8965A;
+}
+
+body.dark .btn-fav.fav-active {
+  background-color: #C8965A;
+  color: #0F1117;
+}
+
+body.dark .section-title {
+  color: #E8DCC8;
+  border-bottom: 2px solid #C8965A;
+}
+
+body.dark .empty-state {
+  color: #5A6070;
+}
+
+body.dark .filter-btn {
+  background-color: #1A1F28;
+  color: #9AA0A8;
+  border: 1px solid #2A3040;
+}
+
+body.dark .filter-btn.active,
+body.dark .filter-btn:hover {
+  background-color: #C8965A;
+  color: #0F1117;
+}
+
+body.dark .results-count {
+  color: #5A6070;
+}
+
+body.dark .sidebar-footer {
+  border-top: 1px solid #1E2530;
+  color: #4A5060;
+}
+
+/*
+  ============================================================
+  LAYOUT PRINCIPAL
+  Usa Flexbox com prefixos WebKit para Safari antigo
+  Evita CSS Grid (não suportado no Safari 9)
+  ============================================================
+*/
+.app-wrapper {
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* SIDEBAR — coluna esquerda fixa */
+.sidebar {
+  width: 230px;
+  min-width: 230px;
+  height: 100%;
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-flex-direction: column;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+  z-index: 10;
+  /* transition para possível colapso futuro */
+  -webkit-transition: width 0.3s ease;
+  transition: width 0.3s ease;
+}
+
+.sidebar-logo {
+  padding: 24px 20px 20px 20px;
+  font-size: 22px;
+  font-weight: bold;
+  letter-spacing: 0.5px;
+  -webkit-flex-shrink: 0;
+  flex-shrink: 0;
+}
+
+.sidebar-logo .logo-icon {
+  font-size: 26px;
+  margin-right: 8px;
+}
+
+/* Navegação lateral — scrollável se necessário */
+.sidebar-nav {
+  -webkit-flex: 1;
+  flex: 1;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 10px 0;
+}
+
+.nav-section-label {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  padding: 16px 20px 6px 20px;
+  opacity: 0.5;
+}
+
+.nav-item {
+  display: block;
+  padding: 12px 20px;
+  font-size: 14px;
+  cursor: pointer;
+  border-left: 3px solid transparent;
+  -webkit-transition: background-color 0.18s ease, color 0.18s ease;
+  transition: background-color 0.18s ease, color 0.18s ease;
+  border-radius: 0 6px 6px 0;
+  margin: 1px 8px 1px 0;
+}
+
+.nav-item .nav-icon {
+  display: inline-block;
+  width: 24px;
+  text-align: center;
+  margin-right: 8px;
+  font-size: 16px;
+}
+
+.sidebar-footer {
+  padding: 16px 20px;
+  font-size: 11px;
+  -webkit-flex-shrink: 0;
+  flex-shrink: 0;
+}
+
+/* ÁREA PRINCIPAL */
+.main-area {
+  -webkit-flex: 1;
+  flex: 1;
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-flex-direction: column;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* TOPBAR */
+.topbar {
+  padding: 14px 24px;
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-box-pack: justify;
+  -webkit-justify-content: space-between;
+  justify-content: space-between;
+  -webkit-flex-shrink: 0;
+  flex-shrink: 0;
+  gap: 16px;
+}
+
+.topbar-left {
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+  gap: 16px;
+  -webkit-flex: 1;
+  flex: 1;
+}
+
+.topbar-title {
+  font-size: 20px;
+  font-weight: bold;
+  white-space: nowrap;
+  letter-spacing: 0.3px;
+}
+
+/* CAMPO DE BUSCA */
+.search-wrapper {
+  -webkit-flex: 1;
+  flex: 1;
+  max-width: 380px;
+}
+
+.search-input {
+  width: 100%;
+  padding: 9px 16px;
+  font-size: 14px;
+  border-radius: 20px;
+  -webkit-transition: border-color 0.2s ease;
+  transition: border-color 0.2s ease;
+}
+
+/* BOTÃO MODO ESCURO */
+.btn-toggle-dark {
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: bold;
+  white-space: nowrap;
+  -webkit-transition: background-color 0.2s ease, color 0.2s ease;
+  transition: background-color 0.2s ease, color 0.2s ease;
+  cursor: pointer;
+}
+
+/* ÁREA DE FILTROS */
+.filter-bar {
+  padding: 10px 24px;
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  -webkit-flex-shrink: 0;
+  flex-shrink: 0;
+  -webkit-flex-wrap: nowrap;
+  flex-wrap: nowrap;
+}
+
+.filter-btn {
+  padding: 6px 14px;
+  border-radius: 14px;
+  font-size: 12px;
+  font-weight: bold;
+  white-space: nowrap;
+  cursor: pointer;
+  -webkit-transition: background-color 0.18s ease, color 0.18s ease;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.results-count {
+  font-size: 12px;
+  margin-left: auto;
+  white-space: nowrap;
+  -webkit-flex-shrink: 0;
+  flex-shrink: 0;
+}
+
+/* ÁREA DE CONTEÚDO COM SCROLL */
+.content-scroll {
+  -webkit-flex: 1;
+  flex: 1;
+  overflow-y: scroll;
+  -webkit-overflow-scrolling: touch;
+  padding: 20px 24px 40px 24px;
+}
+
+/* TÍTULO DE SEÇÃO */
+.section-title {
+  font-size: 18px;
+  font-weight: bold;
+  padding-bottom: 10px;
+  margin-bottom: 20px;
+  letter-spacing: 0.3px;
+}
+
+.section-title .section-count {
+  font-size: 13px;
+  opacity: 0.6;
+  font-weight: normal;
+  margin-left: 8px;
+}
+
+/* ESTADO VAZIO */
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  font-size: 15px;
+}
+
+.empty-state .empty-icon {
+  font-size: 48px;
+  display: block;
+  margin-bottom: 16px;
+}
+
+/*
+  ============================================================
+  GRID DE CARDS
+  Usa Flexbox + wrap (não CSS Grid) para compatibilidade
+  ============================================================
+*/
+.cards-grid {
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-flex-wrap: wrap;
+  flex-wrap: wrap;
+  gap: 16px;
+  /* Alinha ao topo quando há menos cards na última linha */
+  -webkit-box-align: start;
+  -webkit-align-items: flex-start;
+  align-items: flex-start;
+}
+
+/* CARD INDIVIDUAL */
+.card {
+  /*
+    Largura calculada para 2 colunas em iPad (768px+)
+    Formula: (100% - gap) / 2
+    Fallback para 1 coluna em telas menores
+  */
+  width: 100%;
+  border-radius: 10px;
+  overflow: hidden;
+  -webkit-transition: border-color 0.2s ease, -webkit-box-shadow 0.2s ease;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  cursor: default;
+}
+
+/* 2 colunas a partir de 600px */
+@media (min-width: 600px) {
+  .card {
+    /* calc: (100% - 16px gap) / 2 */
+    width: -webkit-calc(50% - 8px);
+    width: calc(50% - 8px);
+  }
+}
+
+/* 3 colunas a partir de 900px (iPad landscape) */
+@media (min-width: 900px) {
+  .card {
+    width: -webkit-calc(33.333% - 11px);
+    width: calc(33.333% - 11px);
+  }
+}
+
+/* Cabeçalho colorido do card */
+.card-header {
+  padding: 10px 14px 8px 14px;
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-box-pack: justify;
+  -webkit-justify-content: space-between;
+  justify-content: space-between;
+}
+
+.card-category-badge {
+  font-size: 10px;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  padding: 3px 8px;
+  border-radius: 10px;
+}
+
+/* Estrela de favorito no header */
+.btn-fav {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  font-size: 15px;
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-box-pack: center;
+  -webkit-justify-content: center;
+  justify-content: center;
+  cursor: pointer;
+  -webkit-transition: background-color 0.18s ease, color 0.18s ease;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+/* Corpo do card */
+.card-body {
+  padding: 12px 14px 14px 14px;
+}
+
+.card-title {
+  font-size: 15px;
+  font-weight: bold;
+  margin-bottom: 3px;
+  line-height: 1.3;
+}
+
+.card-type {
+  font-size: 11px;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.card-desc {
+  font-size: 13px;
+  line-height: 1.5;
+  margin-bottom: 10px;
+}
+
+/* Metadados do card: público, vantagens */
+.card-meta {
+  margin-bottom: 10px;
+}
+
+.card-meta-row {
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  gap: 6px;
+  margin-bottom: 4px;
+  font-size: 12px;
+}
+
+.card-meta-label {
+  font-weight: bold;
+  -webkit-flex-shrink: 0;
+  flex-shrink: 0;
+  min-width: 70px;
+}
+
+.card-meta-value {
+  line-height: 1.4;
+}
+
+/* Tags de termos de pesquisa */
+.card-tags {
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-flex-wrap: wrap;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 12px;
+}
+
+.card-tags span {
+  font-size: 10px;
+  padding: 2px 7px;
+  border-radius: 8px;
+}
+
+/* Rodapé do card com botão */
+.card-footer {
+  padding: 0 14px 14px 14px;
+}
+
+.btn-link {
+  display: block;
+  width: 100%;
+  text-align: center;
+  padding: 9px 14px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 0.5px;
+  -webkit-transition: background-color 0.18s ease;
+  transition: background-color 0.18s ease;
+  cursor: pointer;
+}
+
+/* Separador de seção */
+.section-sep {
+  margin: 32px 0 24px 0;
+}
+
+/*
+  ============================================================
+  CORES DAS CATEGORIAS
+  Cada categoria tem uma cor de badge distinta
+  ============================================================
+*/
+.badge-filmes    { background-color: #C0392B; }
+.badge-musica    { background-color: #2980B9; }
+.badge-podcasts  { background-color: #8E44AD; }
+.badge-jogos     { background-color: #27AE60; }
+.badge-docs      { background-color: #D35400; }
+.badge-livros    { background-color: #1A6E3C; }
+.badge-favoritos { background-color: #B8860B; }
+
+/*
+  ============================================================
+  SCROLLBAR — WebKit
+  ============================================================
+*/
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(200,150,90,0.4);
+  border-radius: 4px;
+}
+
+/*
+  ============================================================
+  ANIMAÇÃO DE ENTRADA DOS CARDS
+  opacity + translateY — acelerada por GPU no WebKit
+  ============================================================
+*/
+@-webkit-keyframes fadeInUp {
+  from {
+    opacity: 0;
+    -webkit-transform: translateY(12px);
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    -webkit-transform: translateY(0);
+    transform: translateY(0);
+  }
+}
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    -webkit-transform: translateY(12px);
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    -webkit-transform: translateY(0);
+    transform: translateY(0);
+  }
+}
+
+.card {
+  -webkit-animation: fadeInUp 0.3s ease both;
+  animation: fadeInUp 0.3s ease both;
+}
+
+/* Delays escalonados para os primeiros 12 cards */
+.card:nth-child(1)  { -webkit-animation-delay: 0.02s; animation-delay: 0.02s; }
+.card:nth-child(2)  { -webkit-animation-delay: 0.05s; animation-delay: 0.05s; }
+.card:nth-child(3)  { -webkit-animation-delay: 0.08s; animation-delay: 0.08s; }
+.card:nth-child(4)  { -webkit-animation-delay: 0.11s; animation-delay: 0.11s; }
+.card:nth-child(5)  { -webkit-animation-delay: 0.14s; animation-delay: 0.14s; }
+.card:nth-child(6)  { -webkit-animation-delay: 0.17s; animation-delay: 0.17s; }
+.card:nth-child(7)  { -webkit-animation-delay: 0.20s; animation-delay: 0.20s; }
+.card:nth-child(8)  { -webkit-animation-delay: 0.23s; animation-delay: 0.23s; }
+.card:nth-child(9)  { -webkit-animation-delay: 0.26s; animation-delay: 0.26s; }
+.card:nth-child(10) { -webkit-animation-delay: 0.28s; animation-delay: 0.28s; }
+.card:nth-child(11) { -webkit-animation-delay: 0.30s; animation-delay: 0.30s; }
+.card:nth-child(12) { -webkit-animation-delay: 0.32s; animation-delay: 0.32s; }
+
+</style>
+</head>
+
+<body class="light">
+
+<!--
+  ============================================================
+  ESTRUTURA HTML PRINCIPAL
+  .app-wrapper — flex container raiz
+    .sidebar    — navegação lateral
+    .main-area  — conteúdo principal
+  ============================================================
+-->
+<div class="app-wrapper" id="appWrapper">
+
+  <!-- ======================================================
+    SIDEBAR
+  ====================================================== -->
+  <aside class="sidebar" id="sidebar">
+
+    <!-- Logo / Título do app -->
+    <div class="sidebar-logo">
+      <span class="logo-icon">📚</span>
+      <span>Media</span><span style="opacity:0.5;">Hub</span>
+    </div>
+
+    <!-- Navegação -->
+    <nav class="sidebar-nav">
+
+      <div class="nav-section-label">Biblioteca</div>
+
+      <!-- Cada item de nav usa onclick ES5 -->
+      <div class="nav-item active" id="nav-todos" onclick="showSection('todos')">
+        <span class="nav-icon">🏠</span> Início
+      </div>
+      <div class="nav-item" id="nav-livros" onclick="showSection('livros')">
+        <span class="nav-icon">📖</span> Livros e Leitura
+      </div>
+      <div class="nav-item" id="nav-filmes" onclick="showSection('filmes')">
+        <span class="nav-icon">🎬</span> Filmes e Séries
+      </div>
+      <div class="nav-item" id="nav-musica" onclick="showSection('musica')">
+        <span class="nav-icon">🎵</span> Música e Rádio
+      </div>
+
+      <div class="nav-section-label">Conteúdo</div>
+
+      <div class="nav-item" id="nav-podcasts" onclick="showSection('podcasts')">
+        <span class="nav-icon">🎙️</span> Podcasts e Audiolivros
+      </div>
+      <div class="nav-item" id="nav-jogos" onclick="showSection('jogos')">
+        <span class="nav-icon">🎮</span> Jogos e Interativo
+      </div>
+      <div class="nav-item" id="nav-docs" onclick="showSection('docs')">
+        <span class="nav-icon">🎓</span> Documentários e Educação
+      </div>
+
+      <div class="nav-section-label">Pessoal</div>
+
+      <div class="nav-item" id="nav-favoritos" onclick="showSection('favoritos')">
+        <span class="nav-icon">⭐</span> Favoritos
+      </div>
+
+    </nav>
+
+    <!-- Rodapé da sidebar -->
+    <div class="sidebar-footer">
+      <div>MediaHub v1.0</div>
+      <div style="margin-top:4px;">Fontes legais e gratuitas</div>
+    </div>
+
+  </aside><!-- /sidebar -->
+
+  <!-- ======================================================
+    ÁREA PRINCIPAL
+  ====================================================== -->
+  <main class="main-area" id="mainArea">
+
+    <!-- TOPBAR -->
+    <div class="topbar">
+      <div class="topbar-left">
+        <div class="topbar-title" id="topbarTitle">Início — Todas as Fontes</div>
+        <div class="search-wrapper">
+          <input
+            type="text"
+            class="search-input"
+            id="searchInput"
+            placeholder="🔍  Buscar plataformas..."
+            oninput="onSearch()"
+          >
+        </div>
+      </div>
+      <button class="btn-toggle-dark" id="btnToggleDark" onclick="toggleDark()">
+        🌙 Escuro
+      </button>
+    </div>
+
+    <!-- BARRA DE FILTROS RÁPIDOS -->
+    <div class="filter-bar" id="filterBar">
+      <button class="filter-btn active" id="fb-todos" onclick="setFilter('todos')">Todos</button>
+      <button class="filter-btn" id="fb-livros"   onclick="setFilter('livros')">📖 Livros</button>
+      <button class="filter-btn" id="fb-filmes"   onclick="setFilter('filmes')">🎬 Filmes</button>
+      <button class="filter-btn" id="fb-musica"   onclick="setFilter('musica')">🎵 Música</button>
+      <button class="filter-btn" id="fb-podcasts" onclick="setFilter('podcasts')">🎙️ Podcasts</button>
+      <button class="filter-btn" id="fb-jogos"    onclick="setFilter('jogos')">🎮 Jogos</button>
+      <button class="filter-btn" id="fb-docs"     onclick="setFilter('docs')">🎓 Docs</button>
+      <span class="results-count" id="resultsCount"></span>
+    </div>
+
+    <!-- ÁREA DE SCROLL DO CONTEÚDO -->
+    <div class="content-scroll" id="contentScroll">
+      <!-- Conteúdo gerado dinamicamente pelo JavaScript -->
+      <div id="contentArea"></div>
+    </div>
+
+  </main><!-- /main-area -->
+
+</div><!-- /app-wrapper -->
+
+
+<script>
+/*
+  ============================================================
+  MEDIAHUB — JAVASCRIPT ES5 PURO
+  Compatível com Safari iOS 9.3.5 / JavaScriptCore ES5
+
+  ESTRUTURA:
+  1. BASE DE DADOS — array de objetos com todas as fontes
+  2. ESTADO — variáveis de controle da UI
+  3. LOCALSTORGE — favoritos persistentes (com try/catch)
+  4. RENDERIZAÇÃO — funções de geração de HTML
+  5. FILTRO / BUSCA — lógica de filtragem
+  6. NAVEGAÇÃO — controle de seções
+  7. EVENTOS — handlers de interação
+  8. INICIALIZAÇÃO — boot do app
+
+  NOTA SOBRE COMPATIBILIDADE:
+  - Nenhuma arrow function ( () => {} )
+  - Nenhum let/const — apenas var
+  - Nenhum template literal ( `${x}` )
+  - Nenhum spread operator
+  - Nenhuma desestruturação
+  - Nenhum Promise / async
+  - classList.toggle com force arg NÃO suportado no Safari 9 —
+    usamos classList.add / classList.remove individualmente
+  ============================================================
+*/
+
+/* ============================================================
+   1. BASE DE DADOS DE FONTES
+   Cada objeto contém:
+   - id: string única
+   - categoria: 'filmes' | 'musica' | 'podcasts' | 'jogos' | 'docs' | 'livros'
+   - nome: nome da plataforma
+   - link: URL oficial
+   - tipo: tipo de conteúdo resumido
+   - publico: audiência indicada
+   - melhorUso: dica de melhor utilização
+   - vantagens: principais vantagens
+   - tags: array de termos de pesquisa recomendados
+   ============================================================ */
+var SOURCES = [
+
+  /* -------------------------------------------------------
+     CATEGORIA: FILMES E SÉRIES
+  ------------------------------------------------------- */
+  {
+    id: 'f01',
+    categoria: 'filmes',
+    nome: 'Pluto TV',
+    link: 'https://pluto.tv',
+    tipo: 'Streaming Gratuito com Anúncios (AVOD)',
+    publico: 'Todos os públicos',
+    melhorUso: 'Assistir filmes e séries clássicas sem cadastro, com canais ao vivo temáticos',
+    vantagens: 'Sem assinatura, canais lineares gratuitos, ampla biblioteca de filmes e séries, suporte a Safari',
+    tags: ['pluto tv filmes grátis', 'pluto tv Brasil', 'séries clássicas pluto']
+  },
+  {
+    id: 'f02',
+    categoria: 'filmes',
+    nome: 'Tubi TV',
+    link: 'https://tubitv.com',
+    tipo: 'Streaming Gratuito com Anúncios',
+    publico: 'Adultos e jovens adultos',
+    melhorUso: 'Descobrir filmes independentes, documentários e séries internacionais gratuitamente',
+    vantagens: 'Enorme catálogo gratuito, sem assinatura, boa seleção de filmes independentes',
+    tags: ['tubi tv filmes grátis', 'filmes independentes online', 'tubi documentários']
+  },
+  {
+    id: 'f03',
+    categoria: 'filmes',
+    nome: 'Kanopy',
+    link: 'https://www.kanopy.com',
+    tipo: 'Streaming via Biblioteca Pública / Universitária',
+    publico: 'Estudantes, pesquisadores, cinéfilos',
+    melhorUso: 'Assistir cinema de arte, filmes clássicos e documentários premiados com cartão de biblioteca',
+    vantagens: 'Completamente gratuito com acesso via biblioteca, curadoria de altíssima qualidade, sem anúncios',
+    tags: ['kanopy filmes arte', 'kanopy cinema clássico', 'kanopy biblioteca']
+  },
+  {
+    id: 'f04',
+    categoria: 'filmes',
+    nome: 'Internet Archive — Filmes',
+    link: 'https://archive.org/details/movies',
+    tipo: 'Arquivo Digital de Domínio Público',
+    publico: 'Pesquisadores, cinéfilos, entusiastas de cinema clássico',
+    melhorUso: 'Assistir filmes antigos de domínio público, curtas e clássicos do cinema mudo',
+    vantagens: 'Gratuito, sem cadastro, obras de domínio público legais, enorme acervo histórico',
+    tags: ['archive.org filmes domínio público', 'filmes clássicos gratuitos', 'cinema mudo online']
+  },
+  {
+    id: 'f05',
+    categoria: 'filmes',
+    nome: 'Globoplay (conteúdo gratuito)',
+    link: 'https://globoplay.globo.com',
+    tipo: 'Streaming com camada gratuita',
+    publico: 'Público brasileiro geral',
+    melhorUso: 'Assistir programação da Globo ao vivo e conteúdo brasileiro gratuito sem assinatura paga',
+    vantagens: 'Conteúdo brasileiro de qualidade, canal ao vivo gratuito, novelas e telejornais',
+    tags: ['globoplay grátis', 'novelas online', 'globo ao vivo grátis']
+  },
+  {
+    id: 'f06',
+    categoria: 'filmes',
+    nome: 'SBT Videos',
+    link: 'https://www.sbt.com.br/videos',
+    tipo: 'Portal de vídeos de emissora brasileira',
+    publico: 'Público brasileiro geral',
+    melhorUso: 'Assistir programas do SBT, reprise de novelas e humorísticos clássicos',
+    vantagens: 'Gratuito, conteúdo brasileiro, sem assinatura, programas clássicos disponíveis',
+    tags: ['SBT videos online', 'novelas SBT gratuito', 'programas SBT antigos']
+  },
+  {
+    id: 'f07',
+    categoria: 'filmes',
+    nome: 'Plex — Filmes Gratuitos',
+    link: 'https://www.plex.tv/watch-free',
+    tipo: 'Streaming Gratuito com Anúncios',
+    publico: 'Adultos e jovens adultos',
+    melhorUso: 'Assistir filmes e séries selecionados gratuitamente, com interface profissional de media center',
+    vantagens: 'Interface excelente, sem assinatura para conteúdo gratuito, boa organização por gênero',
+    tags: ['plex filmes grátis', 'plex streaming gratuito', 'plex séries sem assinatura']
+  },
+
+  /* -------------------------------------------------------
+     CATEGORIA: MÚSICA E RÁDIO
+  ------------------------------------------------------- */
+  {
+    id: 'm01',
+    categoria: 'musica',
+    nome: 'Rádio Nacional (EBC)',
+    link: 'https://radios.ebc.com.br/radio-nacional',
+    tipo: 'Rádio Pública Brasileira Online',
+    publico: 'Público brasileiro geral, amantes de MPB e notícias',
+    melhorUso: 'Ouvir MPB, notícias e programação cultural brasileira ao vivo gratuitamente',
+    vantagens: 'Gratuita, sem anúncios excessivos, conteúdo cultural brasileiro de qualidade, histórica',
+    tags: ['rádio nacional EBC online', 'MPB ao vivo', 'rádio pública brasileira']
+  },
+  {
+    id: 'm02',
+    categoria: 'musica',
+    nome: 'Radio Garden',
+    link: 'https://radio.garden',
+    tipo: 'Rádios ao Vivo do Mundo Inteiro',
+    publico: 'Todos os públicos, amantes de culturas diversas',
+    melhorUso: 'Explorar rádios de qualquer cidade do mundo em um globo interativo',
+    vantagens: 'Gratuito, sem cadastro, experiência visual única, milhares de rádios ao vivo globais',
+    tags: ['radio garden mundo', 'rádios internacionais ao vivo', 'radio garden Brasil']
+  },
+  {
+    id: 'm03',
+    categoria: 'musica',
+    nome: 'Jamendo Music',
+    link: 'https://www.jamendo.com',
+    tipo: 'Música Licenciada Creative Commons',
+    publico: 'Criadores de conteúdo, músicos independentes, ouvintes',
+    melhorUso: 'Descobrir artistas independentes e ouvir músicas Creative Commons legalmente',
+    vantagens: 'Gratuito para ouvir, sem DRM, licença Creative Commons, artistas independentes mundiais',
+    tags: ['jamendo música creative commons', 'música livre direitos', 'jamendo artistas independentes']
+  },
+  {
+    id: 'm04',
+    categoria: 'musica',
+    nome: 'Internet Archive — Audio',
+    link: 'https://archive.org/details/audio',
+    tipo: 'Arquivo de Gravações Históricas e Músicas de Domínio Público',
+    publico: 'Pesquisadores, entusiastas de música histórica',
+    melhorUso: 'Ouvir gravações históricas, músicas de domínio público e concertos ao vivo arquivados',
+    vantagens: 'Gratuito, domínio público, gravações raras e históricas, acervo imenso',
+    tags: ['archive.org música domínio público', 'gravações históricas online', 'concerts ao vivo archive']
+  },
+  {
+    id: 'm05',
+    categoria: 'musica',
+    nome: 'Free Music Archive (FMA)',
+    link: 'https://freemusicarchive.org',
+    tipo: 'Arquivo de Música Livre e Creative Commons',
+    publico: 'Criadores, educadores, ouvintes independentes',
+    melhorUso: 'Baixar e ouvir músicas gratuitas para uso pessoal e em projetos',
+    vantagens: 'Curadoria de qualidade, licenças abertas, download gratuito, ampla variedade de gêneros',
+    tags: ['free music archive download', 'FMA música gratuita', 'creative commons música FMA']
+  },
+  {
+    id: 'm06',
+    categoria: 'musica',
+    nome: 'Rádio MEC',
+    link: 'https://radios.ebc.com.br/radio-mec',
+    tipo: 'Rádio Cultural Pública Brasileira',
+    publico: 'Amantes de erudito, MPB, jazz e cultura',
+    melhorUso: 'Ouvir música clássica, erudita, jazz e programas culturais de alta qualidade',
+    vantagens: 'Gratuita, sem anúncios, curadoria cultural sofisticada, histórica no Brasil',
+    tags: ['rádio MEC ao vivo', 'música clássica rádio brasileira', 'erudito online grátis']
+  },
+  {
+    id: 'm07',
+    categoria: 'musica',
+    nome: 'ccMixter',
+    link: 'https://ccmixter.org',
+    tipo: 'Comunidade de Remixes Creative Commons',
+    publico: 'Músicos, produtores, DJs e criadores',
+    melhorUso: 'Encontrar faixas para remixar ou ouvir produções originais de artistas independentes',
+    vantagens: 'Creative Commons, gratuito, comunidade colaborativa, conteúdo original e remixes',
+    tags: ['ccmixter remixes livres', 'música creative commons download', 'ccmixter samples']
+  },
+
+  /* -------------------------------------------------------
+     CATEGORIA: PODCASTS E AUDIOLIVROS
+  ------------------------------------------------------- */
+  {
+    id: 'p01',
+    categoria: 'podcasts',
+    nome: 'Spotify (Podcasts Gratuitos)',
+    link: 'https://open.spotify.com',
+    tipo: 'Plataforma de Podcasts e Audiolivros',
+    publico: 'Todos os públicos',
+    melhorUso: 'Ouvir podcasts brasileiros e internacionais, com enorme catálogo gratuito via web',
+    vantagens: 'Maior catálogo de podcasts, gratuito para podcasts, interface excelente, versão web funciona',
+    tags: ['spotify podcasts grátis', 'podcasts brasileiros spotify', 'audiolivros spotify']
+  },
+  {
+    id: 'p02',
+    categoria: 'podcasts',
+    nome: 'LibriVox',
+    link: 'https://librivox.org',
+    tipo: 'Audiolivros de Domínio Público Narrados por Voluntários',
+    publico: 'Todos os públicos, especialmente estudantes e amantes de literatura',
+    melhorUso: 'Ouvir grandes obras da literatura mundial em áudio, completamente gratuito',
+    vantagens: 'Completamente gratuito, obras de domínio público, narração humana, multilíngue',
+    tags: ['librivox audiolivros gratuitos', 'audiolivros domínio público', 'librivox português']
+  },
+  {
+    id: 'p03',
+    categoria: 'podcasts',
+    nome: 'Castbox (Web)',
+    link: 'https://castbox.fm',
+    tipo: 'Plataforma de Podcasts',
+    publico: 'Adultos e estudantes',
+    melhorUso: 'Descobrir e ouvir podcasts educacionais, científicos e de notícias',
+    vantagens: 'Gratuito, grande catálogo, interface web funcional, categorias bem organizadas',
+    tags: ['castbox podcasts educacionais', 'podcasts ciência grátis', 'castbox notícias']
+  },
+  {
+    id: 'p04',
+    categoria: 'podcasts',
+    nome: 'RadioPublic',
+    link: 'https://radiopublic.com',
+    tipo: 'Plataforma de Podcasts sem fins lucrativos',
+    publico: 'Ouvintes que valorizam qualidade editorial',
+    melhorUso: 'Ouvir podcasts independentes e jornalísticos de qualidade sem rastreamento excessivo',
+    vantagens: 'Sem fins lucrativos, respeita privacidade, curadoria editorial, gratuito',
+    tags: ['radiopublic podcasts independentes', 'podcasts jornalismo gratuito', 'radiopublic ouvir']
+  },
+  {
+    id: 'p05',
+    categoria: 'podcasts',
+    nome: 'Podbean',
+    link: 'https://www.podbean.com',
+    tipo: 'Plataforma de Podcasts',
+    publico: 'Todos os públicos',
+    melhorUso: 'Ouvir podcasts de nicho e descobrir conteúdo especializado via buscas temáticas',
+    vantagens: 'Gratuito para ouvintes, grande variedade de nichos, funciona no browser',
+    tags: ['podbean podcasts online', 'podcasts especializados podbean', 'podbean browser']
+  },
+  {
+    id: 'p06',
+    categoria: 'podcasts',
+    nome: 'Audacity — Projeto Gutenberg Audio',
+    link: 'https://www.gutenberg.org/browse/categories/1',
+    tipo: 'Audiolivros Ligados ao Projeto Gutenberg',
+    publico: 'Estudantes, pesquisadores, amantes de clássicos',
+    melhorUso: 'Combinar texto e áudio de obras clássicas de domínio público para estudo',
+    vantagens: 'Gratuito, obras de domínio público, texto e áudio disponíveis, altamente legais',
+    tags: ['gutenberg audiolivros', 'livros áudio domínio público', 'literatura clássica áudio']
+  },
+
+  /* -------------------------------------------------------
+     CATEGORIA: JOGOS E CONTEÚDO INTERATIVO
+  ------------------------------------------------------- */
+  {
+    id: 'j01',
+    categoria: 'jogos',
+    nome: 'CrazyGames',
+    link: 'https://www.crazygames.com',
+    tipo: 'Jogos em HTML5 no Navegador',
+    publico: 'Todos os públicos',
+    melhorUso: 'Jogar gratuitamente sem instalação, direto no Safari, com jogos HTML5 otimizados',
+    vantagens: 'Gratuito, sem instalação, HTML5 puro, enorme variedade, funciona em Safari',
+    tags: ['crazygames HTML5 iPad', 'jogos grátis navegador', 'crazygames Safari']
+  },
+  {
+    id: 'j02',
+    categoria: 'jogos',
+    nome: 'Poki',
+    link: 'https://poki.com',
+    tipo: 'Plataforma de Jogos HTML5',
+    publico: 'Todos os públicos',
+    melhorUso: 'Jogar clássicos e novos jogos de puzzle, ação e estratégia diretamente no browser',
+    vantagens: 'Gratuito, sem Flash, HTML5, curadoria de qualidade, interface limpa',
+    tags: ['poki jogos navegador', 'poki puzzle grátis', 'jogos HTML5 tablet']
+  },
+  {
+    id: 'j03',
+    categoria: 'jogos',
+    nome: 'Chess.com (Versão Free)',
+    link: 'https://www.chess.com/play/online',
+    tipo: 'Xadrez Online Educativo',
+    publico: 'Todos os públicos, de iniciantes a experientes',
+    melhorUso: 'Aprender xadrez com tutoriais interativos e jogar contra IA ou outros jogadores gratuitamente',
+    vantagens: 'Educativo, gratuito no plano básico, funciona em Safari, aulas interativas',
+    tags: ['chess.com aprender xadrez', 'xadrez online grátis', 'chess iPad']
+  },
+  {
+    id: 'j04',
+    categoria: 'jogos',
+    nome: 'Lichess',
+    link: 'https://lichess.org',
+    tipo: 'Xadrez Online — Código Aberto',
+    publico: 'Jogadores de xadrez de todos os níveis',
+    melhorUso: 'Jogar xadrez online sem limitações, estudar aberturas e resolver puzzles gratuitamente',
+    vantagens: 'Completamente gratuito, sem anúncios, código aberto, funciona perfeitamente em Safari',
+    tags: ['lichess xadrez gratuito', 'lichess puzzles', 'xadrez open source iPad']
+  },
+  {
+    id: 'j05',
+    categoria: 'jogos',
+    nome: 'GeoGuessr (Gratuito)',
+    link: 'https://www.geoguessr.com',
+    tipo: 'Jogo Geográfico Educativo',
+    publico: 'Estudantes, viajantes, curiosos',
+    melhorUso: 'Treinar conhecimentos geográficos de forma divertida identificando locais pelo mundo',
+    vantagens: 'Educativo, divertido, funciona no browser, combina entretenimento com aprendizado',
+    tags: ['geoguessr online grátis', 'jogo geografia navegador', 'geoguessr iPad']
+  },
+  {
+    id: 'j06',
+    categoria: 'jogos',
+    nome: 'Wordwall',
+    link: 'https://wordwall.net',
+    tipo: 'Jogos Educativos e Quiz Interativos',
+    publico: 'Estudantes e educadores',
+    melhorUso: 'Jogar quizzes e atividades educativas interativas, ideal para revisão de conteúdo escolar',
+    vantagens: 'Gratuito para jogar, educativo, múltiplos formatos de quiz, funciona no Safari',
+    tags: ['wordwall jogos educativos', 'quiz interativo estudantes', 'wordwall revisão escolar']
+  },
+
+  /* -------------------------------------------------------
+     CATEGORIA: DOCUMENTÁRIOS E EDUCAÇÃO
+  ------------------------------------------------------- */
+  {
+    id: 'd01',
+    categoria: 'docs',
+    nome: 'YouTube (Canal Oficial)',
+    link: 'https://www.youtube.com',
+    tipo: 'Plataforma de Vídeo com Canais Educativos',
+    publico: 'Todos os públicos',
+    melhorUso: 'Acessar documentários, aulas, palestras TED e conteúdo educativo de canais oficiais',
+    vantagens: 'Gratuito, maior acervo de vídeo do mundo, canais educativos nacionais e internacionais',
+    tags: ['youtube documentários gratuitos', 'youtube educação canais', 'youtube aulas online']
+  },
+  {
+    id: 'd02',
+    categoria: 'docs',
+    nome: 'Khan Academy',
+    link: 'https://pt.khanacademy.org',
+    tipo: 'Plataforma Educacional Completa',
+    publico: 'Estudantes do ensino fundamental ao superior',
+    melhorUso: 'Estudar matemática, ciências, história e preparar-se para vestibulares gratuitamente',
+    vantagens: 'Completamente gratuito, sem anúncios, conteúdo em português, gamificado, progressivo',
+    tags: ['khan academy vestibular', 'khan academy matemática', 'khan academy ciências grátis']
+  },
+  {
+    id: 'd03',
+    categoria: 'docs',
+    nome: 'MEC — TV Escola',
+    link: 'https://tvescola.org.br',
+    tipo: 'Televisão Educativa Pública Brasileira',
+    publico: 'Estudantes da educação básica e professores',
+    melhorUso: 'Assistir documentários e programas educativos alinhados ao currículo escolar brasileiro',
+    vantagens: 'Gratuito, conteúdo pedagógico oficial, alinhado à BNCC, produção brasileira',
+    tags: ['TV escola documentários', 'MEC televisão educativa', 'documentários escolares gratuitos']
+  },
+  {
+    id: 'd04',
+    categoria: 'docs',
+    nome: 'Coursera (Auditar Gratuito)',
+    link: 'https://www.coursera.org',
+    tipo: 'Cursos Online de Universidades',
+    publico: 'Adultos, estudantes universitários e profissionais',
+    melhorUso: 'Auditar cursos gratuitos de universidades renomadas sem pagar certificado',
+    vantagens: 'Conteúdo de universidades top mundiais, auditoria gratuita, vídeos de alta qualidade',
+    tags: ['coursera grátis auditar', 'cursos online universitários', 'coursera sem pagar']
+  },
+  {
+    id: 'd05',
+    categoria: 'docs',
+    nome: 'TED — Talks',
+    link: 'https://www.ted.com/talks',
+    tipo: 'Palestras Educativas e Inspiracionais',
+    publico: 'Todos os públicos',
+    melhorUso: 'Assistir palestras sobre ciência, tecnologia, negócios e criatividade com legendas em português',
+    vantagens: 'Completamente gratuito, legendas em português, ampla variedade de temas, inspirador',
+    tags: ['TED talks português', 'TED educação ciência', 'TED legendas PT-BR']
+  },
+  {
+    id: 'd06',
+    categoria: 'docs',
+    nome: 'Descomplica (YouTube)',
+    link: 'https://www.youtube.com/@Descomplica',
+    tipo: 'Aulas para Vestibular no YouTube',
+    publico: 'Estudantes do ensino médio',
+    melhorUso: 'Revisar conteúdos de vestibular com professores dinâmicos e didáticos em vídeo',
+    vantagens: 'Gratuito no YouTube, professores experientes, foco em vestibular, conteúdo atual',
+    tags: ['descomplica vestibular grátis', 'aulas ensino médio YouTube', 'descomplica ENEM']
+  },
+  {
+    id: 'd07',
+    categoria: 'docs',
+    nome: 'Iberê Tenerani / Manual do Mundo',
+    link: 'https://www.youtube.com/@manualdomundo',
+    tipo: 'Ciência Popular e Experimentos em Vídeo',
+    publico: 'Jovens e adultos curiosos sobre ciência',
+    melhorUso: 'Aprender ciência de forma divertida e prática com experimentos e explicações acessíveis',
+    vantagens: 'Gratuito, conteúdo em português, didático, entretenimento científico de qualidade',
+    tags: ['manual do mundo ciência', 'experimentos científicos YouTube', 'ciência divertida vídeos']
+  },
+
+  /* -------------------------------------------------------
+     CATEGORIA: LIVROS E LEITURA DIGITAL (PRIORIDADE ESPECIAL)
+     Esta categoria recebe mais fontes e mais detalhamento
+     conforme especificação do projeto
+  ------------------------------------------------------- */
+  {
+    id: 'l01',
+    categoria: 'livros',
+    nome: 'Projeto Gutenberg',
+    link: 'https://www.gutenberg.org',
+    tipo: 'Biblioteca de Domínio Público Internacional',
+    publico: 'Todos os públicos, especialmente estudantes e pesquisadores',
+    melhorUso: 'Ler obras clássicas da literatura mundial em formatos compatíveis com qualquer dispositivo',
+    vantagens: 'Mais de 70.000 livros gratuitos, formatos HTML/TXT/EPUB, totalmente legal, sem cadastro',
+    tags: ['projeto gutenberg livros grátis', 'literatura clássica domínio público', 'gutenberg português', 'ebooks gratuitos legais']
+  },
+  {
+    id: 'l02',
+    categoria: 'livros',
+    nome: 'Domínio Público (MEC — Brasil)',
+    link: 'http://www.dominiopublico.gov.br',
+    tipo: 'Biblioteca Digital Pública Brasileira',
+    publico: 'Estudantes, professores e pesquisadores brasileiros',
+    melhorUso: 'Ler e baixar obras brasileiras de domínio público, literatura nacional e acadêmica',
+    vantagens: 'Acervo de literatura brasileira, totalmente gratuito, gerenciado pelo MEC, legal',
+    tags: ['domínio público MEC livros', 'literatura brasileira gratuita', 'obras públicas Brasil', 'ebooks MEC']
+  },
+  {
+    id: 'l03',
+    categoria: 'livros',
+    nome: 'Biblioteca Brasiliana USP',
+    link: 'https://brasiliana.usp.br',
+    tipo: 'Acervo Histórico Brasileiro Digitalizado',
+    publico: 'Estudantes, historiadores, pesquisadores de cultura brasileira',
+    melhorUso: 'Pesquisar documentos históricos, jornais antigos e obras raras da história do Brasil',
+    vantagens: 'Acervo único e histórico, gratuito, digitalização de alta qualidade, referência acadêmica',
+    tags: ['brasiliana USP história Brasil', 'documentos históricos brasileiros', 'acervo USP digitalizado']
+  },
+  {
+    id: 'l04',
+    categoria: 'livros',
+    nome: 'Standard Ebooks',
+    link: 'https://standardebooks.org',
+    tipo: 'Ebooks de Domínio Público com Formatação Profissional',
+    publico: 'Leitores exigentes, estudantes de literatura',
+    melhorUso: 'Ler clássicos da literatura em ebooks com formatação tipográfica profissional e modernizada',
+    vantagens: 'Design editorial profissional, gratuito, domínio público, metadados corretos, EPUB otimizado',
+    tags: ['standard ebooks literatura', 'ebooks qualidade domínio público', 'clássicos ebook bonito']
+  },
+  {
+    id: 'l05',
+    categoria: 'livros',
+    nome: 'Open Library — Internet Archive',
+    link: 'https://openlibrary.org',
+    tipo: 'Biblioteca Digital Global com Empréstimo Virtual',
+    publico: 'Todos os públicos',
+    melhorUso: 'Tomar emprestado livros digitalmente por 14 dias ou ler obras de domínio público gratuitamente',
+    vantagens: 'Empréstimo digital gratuito, acervo imenso, integrado ao Internet Archive, catálogo global',
+    tags: ['open library empréstimo', 'livros emprestados online', 'biblioteca internet archive', 'open library gratuito']
+  },
+  {
+    id: 'l06',
+    categoria: 'livros',
+    nome: 'Literaturas.com.br',
+    link: 'https://www.literaturas.com.br',
+    tipo: 'Literatura Brasileira Online',
+    publico: 'Estudantes e amantes da literatura brasileira',
+    melhorUso: 'Ler contos, crônicas e poesias de autores brasileiros clássicos diretamente no browser',
+    vantagens: 'Foco total em literatura brasileira, gratuito, conteúdo para vestibular, fácil navegação',
+    tags: ['literatura brasileira online', 'contos brasileiros gratuitos', 'poesia brasileira web']
+  },
+  {
+    id: 'l07',
+    categoria: 'livros',
+    nome: 'Portal Domínio Público — Machado de Assis',
+    link: 'http://machado.mec.gov.br',
+    tipo: 'Obras Completas de Machado de Assis',
+    publico: 'Estudantes, pesquisadores, leitores de literatura brasileira',
+    melhorUso: 'Ler toda a obra de Machado de Assis em versão anotada e digitalizada pelo MEC',
+    vantagens: 'Obra completa e anotada, gratuito, oficial do MEC, referência acadêmica para vestibulares',
+    tags: ['Machado de Assis completo grátis', 'Dom Casmurro online', 'Machado vestibular', 'obra Machado MEC']
+  },
+  {
+    id: 'l08',
+    categoria: 'livros',
+    nome: 'Revistas CAPES / Portal Periódicos',
+    link: 'https://www.periodicos.capes.gov.br',
+    tipo: 'Portal de Periódicos Científicos e Acadêmicos',
+    publico: 'Estudantes universitários e pesquisadores',
+    melhorUso: 'Acessar artigos científicos, revistas acadêmicas e publicações de referência gratuitamente',
+    vantagens: 'Acesso gratuito a milhares de periódicos internacionais via instituição, referência acadêmica',
+    tags: ['capes periódicos artigos científicos', 'revistas acadêmicas gratuitas', 'pesquisa capes']
+  },
+  {
+    id: 'l09',
+    categoria: 'livros',
+    nome: 'Wikisource em Português',
+    link: 'https://pt.wikisource.org',
+    tipo: 'Biblioteca Colaborativa de Domínio Público',
+    publico: 'Estudantes, pesquisadores, leitores em geral',
+    melhorUso: 'Ler obras históricas, discursos, constituições e literatura de domínio público em português',
+    vantagens: 'Gratuito, em português, obras verificadas, mantido pela Wikimedia Foundation, confiável',
+    tags: ['wikisource português obras', 'domínio público wikisource', 'textos históricos wikisource']
+  },
+  {
+    id: 'l10',
+    categoria: 'livros',
+    nome: 'Biblioteca Digital Mundial (World Digital Library)',
+    link: 'https://www.loc.gov/collections/world-digital-library',
+    tipo: 'Acervo Cultural e Histórico Internacional',
+    publico: 'Pesquisadores, estudantes de história e cultura',
+    melhorUso: 'Explorar documentos históricos raros, manuscritos e obras culturais de civilizações diversas',
+    vantagens: 'Acervo histórico único, digitalização de alta resolução, gratuito, patrocinado pela UNESCO/LOC',
+    tags: ['world digital library manuscritos', 'LOC biblioteca digital', 'documentos históricos UNESCO']
+  }
+
+]; /* fim de SOURCES */
+
+
+/* ============================================================
+   2. ESTADO DO APLICATIVO
+   Variáveis que controlam o estado atual da UI
+   ============================================================ */
+var state = {
+  currentSection: 'todos',  /* seção ativa no menu lateral */
+  currentFilter: 'todos',   /* filtro de categoria ativo */
+  searchQuery: '',           /* texto atual da busca */
+  isDark: false,             /* modo escuro ativo */
+  favorites: {}              /* objeto { id: true } dos favoritos */
+};
+
+
+/* ============================================================
+   3. LOCALSTORGE — FAVORITOS E PREFERÊNCIAS
+   Usando try/catch pois Safari em modo privado lança exceção
+   ============================================================ */
+
+/**
+ * Salva os favoritos no localStorage
+ * @param {Object} favs — objeto { id: true }
+ */
+function saveFavorites(favs) {
+  try {
+    localStorage.setItem('mediahub_favs', JSON.stringify(favs));
+  } catch (e) {
+    /* modo privado ou quota excedida — ignora silenciosamente */
+  }
+}
+
+/**
+ * Carrega os favoritos do localStorage
+ * @returns {Object} — objeto { id: true } ou {}
+ */
+function loadFavorites() {
+  try {
+    var raw = localStorage.getItem('mediahub_favs');
+    if (raw) {
+      return JSON.parse(raw);
+    }
+  } catch (e) {
+    /* falha silenciosa */
+  }
+  return {};
+}
+
+/**
+ * Salva preferência de modo escuro
+ * @param {Boolean} isDark
+ */
+function saveTheme(isDark) {
+  try {
+    localStorage.setItem('mediahub_dark', isDark ? '1' : '0');
+  } catch (e) {}
+}
+
+/**
+ * Carrega preferência de tema
+ * @returns {Boolean}
+ */
+function loadTheme() {
+  try {
+    return localStorage.getItem('mediahub_dark') === '1';
+  } catch (e) {
+    return false;
+  }
+}
+
+
+/* ============================================================
+   4. RENDERIZAÇÃO
+   Funções puras que retornam strings HTML
+   Nota: usamos concatenação de string (ES5) em vez de template literals
+   ============================================================ */
+
+/**
+ * Mapa de configurações por categoria
+ * (evita switch/case repetitivo)
+ */
+var CATEGORY_CONFIG = {
+  filmes:   { label: 'Filmes e Séries',        icon: '🎬', badge: 'badge-filmes'    },
+  musica:   { label: 'Música e Rádio',          icon: '🎵', badge: 'badge-musica'    },
+  podcasts: { label: 'Podcasts e Audiolivros',  icon: '🎙️', badge: 'badge-podcasts'  },
+  jogos:    { label: 'Jogos e Interativo',       icon: '🎮', badge: 'badge-jogos'     },
+  docs:     { label: 'Documentários e Educação',icon: '🎓', badge: 'badge-docs'      },
+  livros:   { label: 'Livros e Leitura',         icon: '📖', badge: 'badge-livros'    }
+};
+
+/**
+ * Renderiza um único card de plataforma
+ * @param {Object} source — objeto de SOURCES
+ * @returns {String} HTML do card
+ */
+function renderCard(source) {
+  var cfg = CATEGORY_CONFIG[source.categoria] || { label: source.categoria, icon: '•', badge: '' };
+  var isFav = state.favorites[source.id] ? true : false;
+  var favClass = isFav ? 'btn-fav fav-active' : 'btn-fav';
+  var favLabel = isFav ? '★' : '☆';
+
+  /* Tags HTML */
+  var tagsHtml = '';
+  var i;
+  for (i = 0; i < source.tags.length; i++) {
+    tagsHtml += '<span>' + escapeHtml(source.tags[i]) + '</span>';
+  }
+
+  var html = '';
+  html += '<div class="card" data-id="' + source.id + '">';
+
+  /* Cabeçalho do card */
+  html += '<div class="card-header">';
+  html += '<span class="card-category-badge ' + cfg.badge + '">' + cfg.icon + ' ' + escapeHtml(cfg.label) + '</span>';
+  html += '<button class="' + favClass + '" onclick="toggleFav(\'' + source.id + '\')" title="' + (isFav ? 'Remover dos favoritos' : 'Adicionar aos favoritos') + '">' + favLabel + '</button>';
+  html += '</div>';
+
+  /* Corpo do card */
+  html += '<div class="card-body">';
+  html += '<div class="card-title">' + escapeHtml(source.nome) + '</div>';
+  html += '<div class="card-type">' + escapeHtml(source.tipo) + '</div>';
+  html += '<div class="card-desc">' + escapeHtml(source.melhorUso) + '</div>';
+
+  /* Metadados */
+  html += '<div class="card-meta">';
+  html += '<div class="card-meta-row"><span class="card-meta-label">Público:</span><span class="card-meta-value">' + escapeHtml(source.publico) + '</span></div>';
+  html += '<div class="card-meta-row"><span class="card-meta-label">Vantagens:</span><span class="card-meta-value">' + escapeHtml(source.vantagens) + '</span></div>';
+  html += '</div>';
+
+  /* Tags de pesquisa */
+  html += '<div class="card-tags">' + tagsHtml + '</div>';
+  html += '</div>'; /* /card-body */
+
+  /* Rodapé com botão de link */
+  html += '<div class="card-footer">';
+  html += '<button class="btn-link" onclick="openLink(\'' + escapeAttr(source.link) + '\')">Abrir → ' + escapeHtml(source.nome) + '</button>';
+  html += '</div>';
+
+  html += '</div>'; /* /card */
+  return html;
+}
+
+/**
+ * Renderiza um grupo de cards com título de seção
+ * @param {String} label — título da seção
+ * @param {Array} sources — array filtrado de fontes
+ * @param {String} badgeClass — classe CSS do badge
+ * @returns {String} HTML completo da seção
+ */
+function renderSection(label, sources, badgeClass) {
+  if (sources.length === 0) { return ''; }
+
+  var html = '';
+  html += '<div class="section-sep">';
+  html += '<div class="section-title">';
+  html += escapeHtml(label);
+  html += '<span class="section-count">' + sources.length + ' fonte' + (sources.length !== 1 ? 's' : '') + '</span>';
+  html += '</div>';
+  html += '</div>';
+
+  html += '<div class="cards-grid">';
+  var i;
+  for (i = 0; i < sources.length; i++) {
+    html += renderCard(sources[i]);
+  }
+  html += '</div>';
+
+  return html;
+}
+
+/**
+ * Escapa caracteres HTML para segurança
+ * @param {String} str
+ * @returns {String}
+ */
+function escapeHtml(str) {
+  if (!str) { return ''; }
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+/**
+ * Escapa string para uso em atributo HTML onclick
+ * @param {String} str
+ * @returns {String}
+ */
+function escapeAttr(str) {
+  if (!str) { return ''; }
+  return String(str).replace(/'/g, '\\\'');
+}
+
+
+/* ============================================================
+   5. FILTRO E BUSCA
+   ============================================================ */
+
+/**
+ * Retorna a lista filtrada de fontes baseada no estado atual
+ * @returns {Array}
+ */
+function getFilteredSources() {
+  var results = [];
+  var query = state.searchQuery.toLowerCase();
+  var i, src, matchCat, matchSearch;
+
+  for (i = 0; i < SOURCES.length; i++) {
+    src = SOURCES[i];
+
+    /* Filtro de categoria */
+    if (state.currentFilter !== 'todos') {
+      matchCat = (src.categoria === state.currentFilter);
+    } else {
+      matchCat = true;
+    }
+
+    /* Filtro de seção (menu lateral) */
+    if (state.currentSection !== 'todos' && state.currentSection !== 'favoritos') {
+      matchCat = matchCat && (src.categoria === state.currentSection);
+    }
+
+    /* Filtro de favoritos */
+    if (state.currentSection === 'favoritos') {
+      if (!state.favorites[src.id]) { continue; }
+    }
+
+    /* Busca textual — nome, tipo, vantagens, melhorUso, tags */
+    if (query) {
+      var searchText = [
+        src.nome, src.tipo, src.vantagens, src.melhorUso, src.publico,
+        src.tags.join(' ')
+      ].join(' ').toLowerCase();
+      matchSearch = searchText.indexOf(query) !== -1;
+    } else {
+      matchSearch = true;
+    }
+
+    if (matchCat && matchSearch) {
+      results.push(src);
+    }
+  }
+
+  return results;
+}
+
+/**
+ * Retorna as fontes de favoritos
+ * @returns {Array}
+ */
+function getFavoriteSources() {
+  var results = [];
+  var i, src;
+  for (i = 0; i < SOURCES.length; i++) {
+    src = SOURCES[i];
+    if (state.favorites[src.id]) {
+      results.push(src);
+    }
+  }
+  return results;
+}
+
+
+/* ============================================================
+   6. RENDERIZAÇÃO PRINCIPAL
+   Gera o HTML completo da área de conteúdo
+   ============================================================ */
+
+/**
+ * Atualiza o DOM com o conteúdo filtrado atual
+ * Esta é a função central de render — chamada sempre que
+ * o estado muda (seção, filtro, busca)
+ */
+function renderContent() {
+  var contentArea = document.getElementById('contentArea');
+  var resultsCountEl = document.getElementById('resultsCount');
+  var topbarTitle = document.getElementById('topbarTitle');
+
+  var html = '';
+  var totalCount = 0;
+
+  /* Modo FAVORITOS */
+  if (state.currentSection === 'favoritos') {
+    var favSources = getFavoriteSources();
+    totalCount = favSources.length;
+
+    if (favSources.length === 0) {
+      html += '<div class="empty-state">';
+      html += '<span class="empty-icon">⭐</span>';
+      html += 'Nenhum favorito ainda.<br>Clique em ☆ em qualquer card para salvar.';
+      html += '</div>';
+    } else {
+      html += renderSection('Meus Favoritos', favSources, 'badge-favoritos');
+    }
+
+    topbarTitle.innerHTML = 'Favoritos';
+
+  /* Modo TODOS ou filtrado por CATEGORIA */
+  } else {
+    var filtered = getFilteredSources();
+    totalCount = filtered.length;
+
+    if (filtered.length === 0) {
+      html += '<div class="empty-state">';
+      html += '<span class="empty-icon">🔍</span>';
+      html += 'Nenhuma fonte encontrada.<br>Tente outro termo ou limpe os filtros.';
+      html += '</div>';
+    } else {
+
+      /* Se estamos numa seção específica, renderiza em bloco único */
+      if (state.currentSection !== 'todos') {
+        var cfg = CATEGORY_CONFIG[state.currentSection];
+        var label = cfg ? cfg.label : state.currentSection;
+        html += renderSection(label, filtered, '');
+        topbarTitle.innerHTML = label;
+      } else {
+        /* Início: agrupa por categoria */
+        var categories = ['livros', 'filmes', 'musica', 'podcasts', 'jogos', 'docs'];
+        var c, catSources, catCfg;
+
+        /* Se há filtro ativo, mostra apenas a categoria filtrada */
+        if (state.currentFilter !== 'todos') {
+          catCfg = CATEGORY_CONFIG[state.currentFilter];
+          html += renderSection(catCfg ? catCfg.label : state.currentFilter, filtered, '');
+          topbarTitle.innerHTML = catCfg ? catCfg.label : state.currentFilter;
+        } else {
+          topbarTitle.innerHTML = state.searchQuery
+            ? 'Resultados: &ldquo;' + escapeHtml(state.searchQuery) + '&rdquo;'
+            : 'Todas as Fontes';
+
+          for (c = 0; c < categories.length; c++) {
+            catSources = [];
+            var f;
+            for (f = 0; f < filtered.length; f++) {
+              if (filtered[f].categoria === categories[c]) {
+                catSources.push(filtered[f]);
+              }
+            }
+            if (catSources.length > 0) {
+              catCfg = CATEGORY_CONFIG[categories[c]];
+              html += renderSection(catCfg.label, catSources, '');
+            }
+          }
+        }
+      }
+    }
+  }
+
+  /* Injeta no DOM */
+  contentArea.innerHTML = html;
+
+  /* Atualiza contador */
+  if (totalCount > 0) {
+    resultsCountEl.innerHTML = totalCount + ' fonte' + (totalCount !== 1 ? 's' : '');
+  } else {
+    resultsCountEl.innerHTML = '';
+  }
+
+  /* Rola para o topo ao mudar seção */
+  var scrollArea = document.getElementById('contentScroll');
+  scrollArea.scrollTop = 0;
+}
+
+
+/* ============================================================
+   7. NAVEGAÇÃO
+   ============================================================ */
+
+/**
+ * Muda a seção ativa no menu lateral
+ * @param {String} section — id da seção ('todos', 'livros', etc.)
+ */
+function showSection(section) {
+  var oldActive = document.getElementById('nav-' + state.currentSection);
+  var newActive = document.getElementById('nav-' + section);
+
+  /* Remove classe active do item anterior */
+  if (oldActive) {
+    oldActive.className = oldActive.className.replace(' active', '').replace('active', '');
+    /* Garante que não fique com espaços duplos */
+    oldActive.className = oldActive.className.replace(/\s+/g, ' ').replace(/^\s|\s$/g, '');
+  }
+
+  /* Adiciona active ao novo item */
+  if (newActive) {
+    /* Verifica se já não tem active */
+    if (newActive.className.indexOf('active') === -1) {
+      newActive.className = newActive.className + ' active';
+    }
+  }
+
+  state.currentSection = section;
+
+  /* Na seção de favoritos, esconde filter-bar pois não faz sentido */
+  var filterBar = document.getElementById('filterBar');
+  if (section === 'favoritos') {
+    filterBar.style.display = 'none';
+  } else {
+    filterBar.style.display = '';
+    /* Reseta filtro de categoria ao trocar de seção */
+    state.currentFilter = 'todos';
+    updateFilterButtons('todos');
+  }
+
+  renderContent();
+}
+
+/**
+ * Define o filtro rápido de categoria na filter-bar
+ * @param {String} filter — 'todos', 'livros', 'filmes', etc.
+ */
+function setFilter(filter) {
+  state.currentFilter = filter;
+  updateFilterButtons(filter);
+
+  /* Quando um filtro de categoria é selecionado na seção 'todos',
+     faz sentido mostrar tudo daquela categoria */
+  if (state.currentSection !== 'todos' && state.currentSection !== filter) {
+    /* Se estamos em seção específica diferente do filtro,
+       vai para 'todos' para mostrar a categoria filtrada */
+    state.currentSection = 'todos';
+    updateNavActive('todos');
+  }
+
+  renderContent();
+}
+
+/**
+ * Atualiza estado visual dos botões de filtro
+ * @param {String} activeFilter
+ */
+function updateFilterButtons(activeFilter) {
+  var ids = ['todos', 'livros', 'filmes', 'musica', 'podcasts', 'jogos', 'docs'];
+  var i, btn;
+  for (i = 0; i < ids.length; i++) {
+    btn = document.getElementById('fb-' + ids[i]);
+    if (!btn) { continue; }
+    /* Safari 9: classList.toggle com force arg NÃO funciona — usar add/remove */
+    if (ids[i] === activeFilter) {
+      if (btn.className.indexOf('active') === -1) {
+        btn.className = btn.className + ' active';
+      }
+    } else {
+      btn.className = btn.className.replace(' active', '').replace('active', '');
+      btn.className = btn.className.replace(/\s+/g, ' ').replace(/^\s|\s$/g, '');
+    }
+  }
+}
+
+/**
+ * Atualiza o item ativo na navegação lateral
+ * @param {String} section
+ */
+function updateNavActive(section) {
+  var navIds = ['todos', 'livros', 'filmes', 'musica', 'podcasts', 'jogos', 'docs', 'favoritos'];
+  var i, el;
+  for (i = 0; i < navIds.length; i++) {
+    el = document.getElementById('nav-' + navIds[i]);
+    if (!el) { continue; }
+    if (navIds[i] === section) {
+      if (el.className.indexOf('active') === -1) {
+        el.className = el.className + ' active';
+      }
+    } else {
+      el.className = el.className.replace(' active', '').replace('active', '');
+      el.className = el.className.replace(/\s+/g, ' ').replace(/^\s|\s$/g, '');
+    }
+  }
+}
+
+
+/* ============================================================
+   8. EVENTOS DE INTERAÇÃO
+   ============================================================ */
+
+/**
+ * Handler do campo de busca
+ * Chamado pelo oninput do input — ES5 safe
+ */
+function onSearch() {
+  var input = document.getElementById('searchInput');
+  state.searchQuery = input.value;
+
+  /* Se há busca, vai para seção 'todos' para ver todos os resultados */
+  if (state.searchQuery && state.currentSection !== 'todos' && state.currentSection !== 'favoritos') {
+    state.currentSection = 'todos';
+    updateNavActive('todos');
+    var filterBar = document.getElementById('filterBar');
+    filterBar.style.display = '';
+  }
+
+  renderContent();
+}
+
+/**
+ * Toggle do modo escuro
+ */
+function toggleDark() {
+  state.isDark = !state.isDark;
+  applyTheme();
+  saveTheme(state.isDark);
+}
+
+/**
+ * Aplica o tema atual ao body e atualiza o botão
+ */
+function applyTheme() {
+  var body = document.body;
+  var btn = document.getElementById('btnToggleDark');
+
+  if (state.isDark) {
+    body.className = body.className.replace('light', '').replace(/\s+/g, ' ').replace(/^\s|\s$/g, '');
+    if (body.className.indexOf('dark') === -1) {
+      body.className = (body.className + ' dark').replace(/^\s/, '');
+    }
+    btn.innerHTML = '☀️ Claro';
+  } else {
+    body.className = body.className.replace('dark', '').replace(/\s+/g, ' ').replace(/^\s|\s$/g, '');
+    if (body.className.indexOf('light') === -1) {
+      body.className = (body.className + ' light').replace(/^\s/, '');
+    }
+    btn.innerHTML = '🌙 Escuro';
+  }
+}
+
+/**
+ * Toggle de favorito para uma fonte específica
+ * @param {String} id — id da fonte (ex: 'l01')
+ */
+function toggleFav(id) {
+  if (state.favorites[id]) {
+    delete state.favorites[id];
+  } else {
+    state.favorites[id] = true;
+  }
+
+  saveFavorites(state.favorites);
+
+  /* Atualiza apenas o botão de fav do card, sem re-renderizar tudo */
+  var cards = document.querySelectorAll('[data-id="' + id + '"]');
+  var i, card, btn;
+  for (i = 0; i < cards.length; i++) {
+    card = cards[i];
+    btn = card.querySelector('.btn-fav');
+    if (!btn) { continue; }
+
+    if (state.favorites[id]) {
+      if (btn.className.indexOf('fav-active') === -1) {
+        btn.className = btn.className + ' fav-active';
+      }
+      btn.innerHTML = '★';
+      btn.title = 'Remover dos favoritos';
+    } else {
+      btn.className = btn.className.replace(' fav-active', '').replace('fav-active', '');
+      btn.className = btn.className.replace(/\s+/g, ' ').replace(/^\s|\s$/g, '');
+      btn.innerHTML = '☆';
+      btn.title = 'Adicionar aos favoritos';
+    }
+  }
+
+  /* Se estamos na seção de favoritos, re-renderiza para remover o card */
+  if (state.currentSection === 'favoritos') {
+    renderContent();
+  }
+}
+
+/**
+ * Abre um link em nova aba
+ * Nota: window.open é suportado no Safari iOS 9
+ * @param {String} url
+ */
+function openLink(url) {
+  window.open(url, '_blank');
+}
+
+
+/* ============================================================
+   9. INICIALIZAÇÃO
+   Executada quando o DOM está pronto
+   ============================================================ */
+
+/**
+ * Boot do aplicativo
+ * Carrega preferências salvas e renderiza o conteúdo inicial
+ */
+function init() {
+  /* Carrega favoritos salvos */
+  state.favorites = loadFavorites();
+
+  /* Carrega preferência de tema */
+  state.isDark = loadTheme();
+  applyTheme();
+
+  /* Renderiza conteúdo inicial — "Todos" */
+  renderContent();
+}
+
+/*
+  Compatibilidade máxima: evitamos DOMContentLoaded em versões
+  antigas de WebKit que podem ter comportamento inconsistente.
+  Usamos window.onload que é 100% compatível com todos os browsers.
+  O custo de esperar o onload é mínimo pois não temos imagens pesadas.
+*/
+window.onload = function () {
+  init();
+};
+
+</script>
+
+</body>
+</html>
